@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💀 Has sido hackeado 💀</title>
+    <style>
+        :root {
+            --bg1: #020409;
+            --bg2: #06111a;
+            --green: #00ff6a;
+            --red: #ff3b3b;
+            --gray: #9ea1a6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Courier New", monospace;
+            background: radial-gradient(circle at top, var(--bg2) 0, var(--bg1) 40%, #000000 100%);
+            background-size: 200% 200%;
+            animation: bgMove 12s ease-in-out infinite;
+            color: var(--green);
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes bgMove {
+            0%   { background-position: 0% 0%; }
+            50%  { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 92%;
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 24px 18px 28px;
+            box-shadow: 0 0 25px rgba(0, 255, 106, 0.3);
+            border: 1px solid rgba(0, 255, 106, 0.25);
+            position: relative;
+            overflow: hidden;
+            animation: pulseShadow 1.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseShadow {
+            0% {
+                box-shadow: 0 0 12px rgba(0, 255, 106, 0.2);
+                transform: scale(1);
+            }
+            100% {
+                box-shadow: 0 0 28px rgba(0, 255, 106, 0.6);
+                transform: scale(1.01);
+            }
+        }
+
+        .scan-bar {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(to bottom,
+                rgba(0, 255, 106, 0) 0%,
+                rgba(0, 255, 106, 0.4) 50%,
+                rgba(0, 255, 106, 0) 100%);
+            animation: scan 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); opacity: 0; }
+            15% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateY(120%); opacity: 0; }
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 1.9rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1.glitch {
+            position: relative;
+            animation: glitch 1.4s infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow:
+                    1px 0   rgba(0,255,106,0.7),
+                    -1px 0  rgba(255,0,0,0.6);
+                transform: translate(0,0);
+            }
+            20% {
+                text-shadow:
+                    2px -1px rgba(0,255,106,0.9),
+                    -2px 1px rgba(255,0,0,0.8);
+                transform: translate(-1px,1px);
+            }
+            40% {
+                text-shadow:
+                    -2px 1px rgba(0,255,106,0.9),
+                    2px -1px rgba(255,0,0,0.8);
+                transform: translate(1px,-1px);
+            }
+            60% {
+                text-shadow:
+                    1px 0 rgba(0,255,106,0.7),
+                    -1px 0 rgba(255,0,0,0.6);
+                transform: translate(0,0);
+            }
+            80% {
+                text-shadow:
+                    3px 1px rgba(0,255,106,0.9),
+                    -3px -1px rgba(255,0,0,0.9);
+                transform: translate(-1px,-1px);
+            }
+            100% {
+                text-shadow:
+                    1px 0 rgba(0,255,106,0.7),
+                    -1px 0 rgba(255,0,0,0.6);
+                transform: translate(0,0);
+            }
+        }
+
+        h1 span.skull {
+            color: var(--red);
+            margin: 0 4px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        /* Contador */
+        .countdown-wrapper {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .countdown-text {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .countdown-number {
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: var(--red);
+            margin-top: 4px;
+            animation: pulseCountdown 1s ease-in-out infinite;
+        }
+
+        @keyframes pulseCountdown {
+            0%   { transform: scale(1);   opacity: 0.8; }
+            50%  { transform: scale(1.18); opacity: 1;   }
+            100% { transform: scale(1);   opacity: 0.8; }
+        }
+
+        .terminal {
+            background: #020509;
+            border-radius: 10px;
+            padding: 14px 12px;
+            border: 1px solid rgba(0, 255, 106, 0.3);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            max-height: 260px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .terminal::before {
+            content: "root@evento:~$";
+            display: block;
+            color: var(--gray);
+            margin-bottom: 6px;
+        }
+
+        .line {
+            white-space: pre-wrap;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            background: var(--green);
+            margin-left: 2px;
+            animation: blink 0.9s step-start infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Sacudida al final */
+        .terminal.shake {
+            animation: shake 0.45s linear;
+        }
+
+        @keyframes shake {
+            0%   { transform: translate(0, 0); }
+            20%  { transform: translate(-3px, 2px); }
+            40%  { transform: translate(3px, -2px); }
+            60%  { transform: translate(-3px, -2px); }
+            80%  { transform: translate(3px, 2px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* NUEVO: contador de personas que han caído */
+        .fake-counter {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .fake-counter span {
+            color: var(--green);
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+
+        .badge {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .badge span {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .disclaimer {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--gray);
+            opacity: 0.85;
+        }
+
+        .btn-ok {
+            margin: 18px auto 0;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 255, 106, 0.7);
+            background: transparent;
+            color: var(--green);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        }
+
+        .btn-ok:hover {
+            background: rgba(0, 255, 106, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 106, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-ok:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            .terminal {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="scan-bar"></div>
+
+    <h1 class="glitch">
+        <span class="skull">💀</span>
+        HAS SIDO HACKEADO
+        <span class="skull">💀</span>
+    </h1>
+
+    <div class="subtitle">
+        .
+    </div>
+
+    <div class="countdown-wrapper">
+        <div id="countdown-text" class="countdown-text">
+            Autodestrucción del sistema en:
+        </div>
+        <div id="countdown-number" class="countdown-number">10</div>
+    </div>
+
+    <div class="terminal" id="terminal"></div>
+
+    <!-- NUEVO: contador visual de víctimas -->
+    <div class="fake-counter">
+        Personas que han caído: <span id="fake-counter-value">0</span>
+    </div>
+
+    <div class="badge">
+        Sistema comprometido por: <span>El Equipo del Evento</span>
+    </div>
+
+    <div class="disclaimer" id="disclaimer">
+        Ningún dato real ha sido dañado en la creación de este meme tecnológico.  
+        Solo queríamos ver tu cara cuando leyeras esto 🤭
+    </div>
+
+    <div style="text-align:center;">
+        <button class="btn-ok" onclick="window.close();">
+            Vale, ya he caído 😅
+        </button>
+    </div>
+</div>
+
+<script>
+    const lines = [
+        "[+] Conectando al dispositivo...",
+        "[+] IP encontrada: 192.168.1.🤫",
+        "[+] Escaneando puertos... 80, 443, 1337",
+        "[!] Vulnerabilidad encontrada: USUARIO-CONFIADO-QUE-ESCANEA-CODIGOS-QR",
+        "[+] Iniciando hackeo ultra avanzado (patentado)...",
+        "[+] Descifrando contraseña: ********",
+        "[OK] Contraseña encontrada: \"meencantanelwifi\"",
+        "",
+        ">>> TRANQUIL@, ES UNA BROMA 😁",
+        ">>> No hemos recogido ningún dato ni tocado nada de tu móvil.",
+        ">>> Pero ahora ya sabes: piensa antes de escanear 😉"
+    ];
+
+    const terminal = document.getElementById("terminal");
+    const countdownNumber = document.getElementById("countdown-number");
+    const countdownText = document.getElementById("countdown-text");
+    const disclaimer = document.getElementById("disclaimer");
+
+    let currentLine = 0;
+    let currentChar = 0;
+
+    const lineElement = document.createElement("div");
+    lineElement.className = "line";
+    terminal.appendChild(lineElement);
+
+    const cursor = document.createElement("span");
+    cursor.className = "cursor";
+    cursor.innerHTML = " ";
+    lineElement.appendChild(cursor);
+
+    function type() {
+        if (currentLine < lines.length) {
+            const text = lines[currentLine];
+
+            if (currentChar < text.length) {
+                cursor.before(text[currentChar]);
+                currentChar++;
+                // velocidad de escritura (rápida)
+                setTimeout(type, 8 + Math.random() * 15);
+            } else {
+                cursor.remove();
+
+                const newLine = document.createElement("div");
+                newLine.className = "line";
+                terminal.appendChild(newLine);
+
+                currentLine++;
+                currentChar = 0;
+
+                if (currentLine < lines.length) {
+                    const lastLine = document.createElement("div");
+                    lastLine.className = "line";
+                    terminal.appendChild(lastLine);
+                    lastLine.appendChild(cursor);
+                }
+
+                terminal.scrollTop = terminal.scrollHeight;
+                setTimeout(type, 200);
+            }
+        } else {
+            cursor.remove();
+        }
+    }
+
+    // Contador de "autodestrucción"
+    function startCountdown() {
+        let value = 8; // 👈 cambia este número si quieres otro valor inicial
+        countdownNumber.textContent = value;
+
+        const interval = setInterval(() => {
+            value--;
+
+            if (value >= 0) {
+                countdownNumber.textContent = value;
+            }
+
+            if (value <= 0) {
+                clearInterval(interval);
+                countdownText.textContent = "Tranquilidad... solo es una broma del evento... 😉";
+                countdownText.style.color = "#ffffff"; // se pone blanco al final
+                countdownNumber.style.color = "var(--green)";
+                disclaimer.textContent = "Todo sigue intacto. Pero la próxima vez... ¡piénsatelo antes de escanear un QR desconocido! 🤭";
+
+                // Sacudimos el terminal para el sustito final
+                terminal.classList.add("shake");
+                setTimeout(() => terminal.classList.remove("shake"), 500);
+            }
+        }, 1000);
+    }
+
+    // NUEVO: contador visual falso de personas que han caído
+    // Cambia este número al total que quieras enseñar
+    const TOTAL_VISITAS = 173;
+    const fakeCounterEl = document.getElementById("fake-counter-value");
+
+    // Empieza un poco por debajo para que se vea cómo sube
+    const INICIO_VISITAS = Math.max(0, TOTAL_VISITAS - 30);
+    let visitasActuales = INICIO_VISITAS;
+
+    function actualizarContador() {
+        fakeCounterEl.textContent = visitasActuales.toLocaleString("es-ES");
+    }
+
+    actualizarContador();
+
+    // Animación más lenta (sube hasta TOTAL_VISITAS en unos segundos)
+    const intervaloVisitas = setInterval(() => {
+        if (visitasActuales < TOTAL_VISITAS) {
+            visitasActuales++;
+            actualizarContador();
+        } else {
+            clearInterval(intervaloVisitas);
+        }
+    }, 400); // 180 ms entre incremento (ajusta si quieres más rápido/lento)
+
+    type();
+    startCountdown();
+</script>
+</body>
+</html>
